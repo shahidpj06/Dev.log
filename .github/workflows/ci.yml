@@ -39,11 +39,11 @@ jobs:
           python-version: "3.13"
 
       - name: Install UV
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.13"
-          enable-cache: true
-          cache-dependency-glob: backend/uv.lock
+            version: "0.13.13"
+            enable-cache: true
+            cache-dependency-glob: backend/uv.lock
 
       - name: Create CI environment
         run: |
