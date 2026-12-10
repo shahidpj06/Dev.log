@@ -26,8 +26,10 @@ RUN uv sync --frozen --no-install-project
 # copy the application source code
 COPY . .
 
-# django application port
+# Make the startup script executable
+RUN chmod +x /app/entrypoint.sh
+
 EXPOSE 8000
 
-# Start django development server
-CMD ["sh", "-c", "gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --access-logfile - --error-logfile -"]
+# Run startup script
+CMD ["/app/entrypoint.sh"]
